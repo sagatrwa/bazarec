@@ -111,6 +111,15 @@ h2{font-weight:540;font-size:clamp(30px,3.6vw,48px);line-height:1;letter-spacing
 .svc li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:clamp(19px,1.7vw,23px);font-weight:500;letter-spacing:-.01em}
 .svc li .n{font-size:15px;font-weight:400;color:var(--mute);letter-spacing:0;align-self:center;text-align:right}
 
+/* realizacje: filtr po roku (jak .listen; wybrany rok ma obrys akcentu) */
+.years{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(20px,2.5vw,28px)}
+.yr{min-height:44px;padding:0 14px;border:1px solid var(--line-ctl);border-radius:var(--r-ctl);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap;transition:border-color 160ms ease,transform 160ms var(--ease-out)}
+.yr:active{transform:scale(.97)}
+.yr[aria-pressed="true"]{border-color:var(--acc)}
+.works[hidden],.work[hidden],.r[hidden],.rel.empty{display:none}
+.works[hidden]+.rel{margin-top:0}
+@media (hover:hover) and (pointer:fine){.yr:hover{border-color:var(--ink)}}
+
 /* realizacje: teledysk odpala się w miejscu miniatury */
 .works{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,2.5vw,36px) clamp(16px,2vw,28px)}
 .ph{position:relative;overflow:hidden;border-radius:var(--r-media);background:var(--bg-deep);aspect-ratio:16/9}
@@ -222,20 +231,29 @@ footer{margin-top:clamp(56px,7vw,96px);padding:22px 0 28px;border-top:1px solid 
       <div><h2 id="h-real" data-i18n="workH">Realizacje</h2>
       <p class="lead" data-i18n="workLead">Kilka rzeczy, które powstały w studiu.</p></div>
       <div class="body">
+        <div class="years" role="group" aria-labelledby="yl">
+          <span class="vh" id="yl" data-i18n="yearsL">Pokaż z roku</span>
+          <button class="yr" type="button" aria-pressed="true" data-yr="" data-i18n="yearsAll">Wszystkie</button>
+          <button class="yr" type="button" aria-pressed="false" data-yr="2026">2026</button>
+          <button class="yr" type="button" aria-pressed="false" data-yr="2025">2025</button>
+          <button class="yr" type="button" aria-pressed="false" data-yr="2024">2024</button>
+          <button class="yr" type="button" aria-pressed="false" data-yr="2023">2023</button>
+          <button class="yr" type="button" aria-pressed="false" data-yr="2022">2022</button>
+        </div>
         <ul class="works">
-          <li class="work">
+          <li class="work" data-y="2026">
             <div class="ph" data-yt="ug3k2tpKsqA"><img src="img/ug3k2tpKsqA.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
               <button class="play" type="button" aria-labelledby="pl1 w1"><span class="vh" id="pl1" data-i18n="play">Odtwórz teledysk</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 21v22l18-11z" fill="currentColor"/></svg></button></div>
             <h3 id="w1">Free dive</h3><p>Kwazar ft. Ola Szmidt · <a href="https://www.youtube.com/watch?v=ug3k2tpKsqA" target="_blank" rel="noopener">YouTube</a></p></li>
-          <li class="work">
+          <li class="work" data-y="2026">
             <div class="ph" data-yt="4k_R_9yRxvk"><img src="img/4k_R_9yRxvk.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
               <button class="play" type="button" aria-labelledby="pl2 w2"><span class="vh" id="pl2" data-i18n="play">Odtwórz teledysk</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 21v22l18-11z" fill="currentColor"/></svg></button></div>
             <h3 id="w2">Flying</h3><p>Kwazar ft. Halina Mrożek, Noums Dembele · <a href="https://www.youtube.com/watch?v=4k_R_9yRxvk" target="_blank" rel="noopener">YouTube</a></p></li>
-          <li class="work">
+          <li class="work" data-y="2024">
             <div class="ph" data-yt="I_xBnfmozFo"><img src="img/I_xBnfmozFo.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
               <button class="play" type="button" aria-labelledby="pl3 w3"><span class="vh" id="pl3" data-i18n="play">Odtwórz teledysk</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 21v22l18-11z" fill="currentColor"/></svg></button></div>
             <h3 id="w3">Kulturka</h3><p>Kwazar ft. Kazik Nitkiewicz, Renan Vieira, Salkersi · <a href="https://www.youtube.com/watch?v=I_xBnfmozFo" target="_blank" rel="noopener">YouTube</a></p></li>
-          <li class="work">
+          <li class="work" data-y="2024">
             <div class="ph" data-yt="WrbkUGOMlMg"><img src="img/WrbkUGOMlMg.jpg" width="960" height="540" alt="" loading="lazy" decoding="async">
               <button class="play" type="button" aria-labelledby="pl4 w4"><span class="vh" id="pl4" data-i18n="playMix">Odtwórz miks</span><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32"/><path d="M26 21v22l18-11z" fill="currentColor"/></svg></button></div>
             <h3 id="w4" data-i18n="bestOf">Szybka Selecta: najlepsze z 2023</h3><p>BazaRec Studio · <a href="https://www.youtube.com/watch?v=WrbkUGOMlMg" target="_blank" rel="noopener">YouTube</a></p></li>
@@ -244,14 +262,14 @@ footer{margin-top:clamp(56px,7vw,96px);padding:22px 0 28px;border-top:1px solid 
         <div class="rel">
           <h3 data-i18n="relH">Wydawnictwa labelu BazaRec</h3>
           <ul>
-            <li class="r"><img src="img/cover/lsm35.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/junior-stress-lsm-35-kwazar-reskank" target="_blank" rel="noopener">LSM 35 (Kwazar reskank)</a><span class="w" data-y="2026">Junior Stress, Kwazar</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc1" data-bc="track=1045100075" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc1" hidden></div></li>
-            <li class="r"><img src="img/cover/freedive.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/free-dive-ft-ola-szmidt" target="_blank" rel="noopener">Free dive</a><span class="w" data-y="2026">Kwazar ft. Ola Szmidt</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc2" data-bc="track=3830385904" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc2" hidden></div></li>
-            <li class="r"><img src="img/cover/flying.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/flying-feat-halina-mro-ek-noums-dembele" target="_blank" rel="noopener">Flying</a><span class="w" data-y="2026">Kwazar ft. Halina Mrożek, Noums Dembele</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc3" data-bc="track=3160749381" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc3" hidden></div></li>
-            <li class="r"><img src="img/cover/olpf.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/one-love-paradise-forward" target="_blank" rel="noopener">One Love Paradise Forward</a><span class="w" data-y="2026">Amadou Fola</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc4" data-bc="album=540173679" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc4" hidden></div></li>
-            <li class="r"><img src="img/cover/kulturka-ep.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/kulturka-ep" target="_blank" rel="noopener">Kulturka EP</a><span class="w" data-y="2025">Kwazar, Green Jesus, Prażkadelics</span></div><span class="y">2025</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc5" data-bc="album=2320077449" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc5" hidden></div></li>
-            <li class="r"><img src="img/cover/kulturka.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/kulturka" target="_blank" rel="noopener">Kulturka</a><span class="w" data-y="2024">Kwazar</span></div><span class="y">2024</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc6" data-bc="track=4290012536" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc6" hidden></div></li>
-            <li class="r"><img src="img/cover/selecta.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/kwazar-selecta" target="_blank" rel="noopener">Selecta</a><span class="w" data-y="2023">Kwazar</span></div><span class="y">2023</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc7" data-bc="album=3126311726" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc7" hidden></div></li>
-            <li class="r"><img src="img/cover/start.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/start" target="_blank" rel="noopener">START</a><span class="w" data-y="2022">Kosmiczni Warszawa</span></div><span class="y">2022</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc8" data-bc="album=51794025" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc8" hidden></div></li>
+            <li class="r" data-y="2026"><img src="img/cover/lsm35.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/junior-stress-lsm-35-kwazar-reskank" target="_blank" rel="noopener">LSM 35 (Kwazar reskank)</a><span class="w" data-y="2026">Junior Stress, Kwazar</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc1" data-bc="track=1045100075" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc1" hidden></div></li>
+            <li class="r" data-y="2026"><img src="img/cover/freedive.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/free-dive-ft-ola-szmidt" target="_blank" rel="noopener">Free dive</a><span class="w" data-y="2026">Kwazar ft. Ola Szmidt</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc2" data-bc="track=3830385904" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc2" hidden></div></li>
+            <li class="r" data-y="2026"><img src="img/cover/flying.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/flying-feat-halina-mro-ek-noums-dembele" target="_blank" rel="noopener">Flying</a><span class="w" data-y="2026">Kwazar ft. Halina Mrożek, Noums Dembele</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc3" data-bc="track=3160749381" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc3" hidden></div></li>
+            <li class="r" data-y="2026"><img src="img/cover/olpf.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/one-love-paradise-forward" target="_blank" rel="noopener">One Love Paradise Forward</a><span class="w" data-y="2026">Amadou Fola</span></div><span class="y">2026</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc4" data-bc="album=540173679" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc4" hidden></div></li>
+            <li class="r" data-y="2025"><img src="img/cover/kulturka-ep.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/kulturka-ep" target="_blank" rel="noopener">Kulturka EP</a><span class="w" data-y="2025">Kwazar, Green Jesus, Prażkadelics</span></div><span class="y">2025</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc5" data-bc="album=2320077449" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc5" hidden></div></li>
+            <li class="r" data-y="2024"><img src="img/cover/kulturka.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/track/kulturka" target="_blank" rel="noopener">Kulturka</a><span class="w" data-y="2024">Kwazar</span></div><span class="y">2024</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc6" data-bc="track=4290012536" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc6" hidden></div></li>
+            <li class="r" data-y="2023"><img src="img/cover/selecta.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/kwazar-selecta" target="_blank" rel="noopener">Selecta</a><span class="w" data-y="2023">Kwazar</span></div><span class="y">2023</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc7" data-bc="album=3126311726" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc7" hidden></div></li>
+            <li class="r" data-y="2022"><img src="img/cover/start.jpg" width="48" height="48" alt="" loading="lazy"><div><a class="t" href="https://bazarec.bandcamp.com/album/start" target="_blank" rel="noopener">START</a><span class="w" data-y="2022">Kosmiczni Warszawa</span></div><span class="y">2022</span><button class="listen" type="button" aria-expanded="false" aria-controls="bc8" data-bc="album=51794025" data-i18n="listen">Posłuchaj</button><div class="bc" id="bc8" hidden></div></li>
           </ul>
         </div>
       </div>
@@ -310,7 +328,7 @@ footer{margin-top:clamp(56px,7vw,96px);padding:22px 0 28px;border-top:1px solid 
     svc1: "Recording", svc2: "Mixing", svc3: "Mastering", svc4: "Production and remixes", svc5: "Dubbing", svc6: "Concerts and parties", svc6n: "organising",
     workH: "Work", workLead: "A few things made in the studio.", bestOf: "Fast Selecta: best of 2023",
     play: "Play music video", playMix: "Play mix", listen: "Listen", listenClose: "Close",
-    relH: "Releases on the BazaRec label",
+    relH: "Releases on the BazaRec label", yearsL: "Show from year", yearsAll: "All",
     aboutH: "About", kRole: "Producer, sound engineer, DJ", kBio: "A Praga legend.",
     jRole: "Songwriter, producer, sound engineer", jBio: "A mythical figure.",
     contactH: "Contact", contactBig: "Want to record something? Write to us.",
@@ -379,6 +397,17 @@ footer{margin-top:clamp(56px,7vw,96px);padding:22px 0 28px;border-top:1px solid 
       b.textContent = t(open ? "listen" : "listenClose");
     });
   });
+
+  /* ---------- filtr realizacji i wydawnictw po roku ---------- */
+  const works = document.querySelector(".works"), rel = document.querySelector(".rel");
+  const yrBtns = [...document.querySelectorAll(".yr")];
+  yrBtns.forEach(b => b.addEventListener("click", () => {
+    const y = b.dataset.yr;
+    yrBtns.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    const show = el => { const on = !y || el.dataset.y === y; el.hidden = !on; return on; };
+    works.hidden = ![...works.children].map(show).some(Boolean);
+    rel.classList.toggle("empty", ![...rel.querySelectorAll(".r")].map(show).some(Boolean));
+  }));
 
   /* ---------- pasek u góry: kreska po zjechaniu, w wariancie "smart" (z klikera; na stronie jest "sticky") chowa się przy przewijaniu w dół ---------- */
   const bar = document.getElementById("topbar");
